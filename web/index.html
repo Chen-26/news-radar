@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1018">
+<meta name="description" content="汇集国内与全球新闻的实时看板，每五分钟自动刷新。">
+<title>新闻雷达</title>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="新闻雷达首页">
+      <span class="brand-icon" data-icon="signal" aria-hidden="true"></span>
+      <span class="brand-words"><strong>新闻雷达</strong><span>NEWS RADAR</span></span>
+    </a>
+    <nav class="nav" aria-label="新闻板块">
+      <button type="button" data-region="domestic" aria-current="page"><span data-icon="flag"></span>国内消息</button>
+      <button type="button" data-region="global"><span data-icon="globe"></span>全球消息</button>
+    </nav>
+    <div class="system"><i></i><span id="network">已联网</span></div>
+  </div>
+</header>
+
+<main class="shell dashboard">
+  <section class="hero" aria-labelledby="region-title">
+    <div class="hero-visual" aria-hidden="true"><canvas id="map"></canvas></div>
+    <div class="hero-content">
+      <div class="hero-kicker"><span data-icon="pulse"></span>实时新闻监测</div>
+      <h1 id="region-title">国内消息</h1>
+      <p id="region-desc">追踪中国时政、财经动态与社会要闻。</p>
+    </div>
+  </section>
+
+  <section class="metrics panel" aria-label="刷新状态">
+    <div class="metric">
+      <span class="metric-icon" data-icon="clock"></span>
+      <div><span class="metric-label">北京时间</span><time class="metric-value" id="clock">--:--:--</time></div>
+    </div>
+    <div class="metric">
+      <span class="metric-icon" data-icon="history"></span>
+      <div><span class="metric-label">上次更新</span><time class="metric-value" id="last-update">--:--:--</time></div>
+    </div>
+    <div class="metric">
+      <span class="metric-icon accent" data-icon="timer"></span>
+      <div><span class="metric-label">下次自动刷新</span><span class="metric-value gold" id="countdown">05:00</span></div>
+    </div>
+    <div class="metric action">
+      <button type="button" class="refresh" id="refresh"><span data-icon="refresh"></span><span id="refresh-label">立即刷新</span></button>
+    </div>
+  </section>
+
+  <div class="columns">
+    <section class="panel feed-panel" aria-labelledby="feed-heading" aria-busy="true">
+      <header class="feed-header">
+        <div class="section-title"><span class="section-icon" data-icon="pulse"></span><h2 id="feed-heading">新闻快讯</h2></div>
+        <span class="feed-count" id="feed-count"></span>
+      </header>
+      <div class="filter-bar">
+        <div class="filters" id="filters" aria-label="筛选新闻"></div>
+        <span class="sort-label"><span data-icon="sort"></span>最新优先</span>
+      </div>
+      <p id="announcement" class="visually-hidden" role="status"></p>
+      <div id="notice" class="notice" hidden></div>
+      <div id="feed"></div>
+      <div class="more" id="more-wrap" hidden><button id="more" type="button">加载更多<span data-icon="chevron"></span></button></div>
+    </section>
+    <aside class="sidebar" aria-label="新闻源及刷新详情">
+      <section class="panel side-panel" aria-labelledby="sources-heading">
+        <header class="side-head">
+          <div class="section-title"><span class="section-icon" data-icon="rss"></span><h2 id="sources-heading">数据源监控</h2></div>
+          <span class="source-total" id="source-total">—</span>
+        </header>
+        <ul class="sources" id="sources"></ul>
+      </section>
+      <section class="panel side-panel" aria-labelledby="history-heading">
+        <header class="side-head">
+          <div class="section-title"><span class="section-icon" data-icon="history"></span><h2 id="history-heading">刷新记录</h2></div>
+        </header>
+        <ul class="history" id="history"></ul>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="shell site-footer"><span><span data-icon="signal"></span>新闻雷达</span><span>5 分钟自动刷新 <b>·</b> 所有时间均为北京时间</span></footer>
+</body>
+</html>
